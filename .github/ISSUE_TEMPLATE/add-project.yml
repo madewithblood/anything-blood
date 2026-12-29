@@ -1,0 +1,56 @@
+name: Add or correct a project
+description: Suggest a Blood project, correct metadata, or request removal.
+title: "[Project] "
+labels: ["submission"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: What is this?
+      options:
+        - Add a new project
+        - Correct an existing listing
+        - Request removal
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Official Blood project
+        - App / library / developer tool
+        - Ecosystem tooling (not pure Blood)
+        - New & experimental (watchlist)
+        - Community awesome list
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: One-line description
+      description: What does it do, and what is notable about it?
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Licence
+      placeholder: MIT, Apache-2.0, GPL-3.0, unclear...
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence it is written in Blood
+      description: Approximate .blood file count, package.blood path, install command, demo link, or anything that helps verify it.
+  - type: textarea
+    id: caveats
+    attributes:
+      label: Caveats
+      description: Partial port? Platform glue? Unstable? Self-reported benchmark? Missing licence? Say it here.
