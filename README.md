@@ -6,7 +6,7 @@ Blood is a fast, young language for building anything. There are already thousan
 
 > Independent community project by [Made with Blood](https://madewithblood.dev). Not affiliated with or endorsed by anomalyco or the Blood project.
 
-**Snapshot:** 2026-12-29 · [Website](https://madewithblood.dev) · [Submit or correct a listing](https://github.com/madewithblood/anything-blood/issues/new/choose)
+**Snapshot:** 2026-12-30 · [Website](https://madewithblood.dev) · [Submit or correct a listing](https://github.com/madewithblood/anything-blood/issues/new/choose)
 
 ## Start with Blood
 
@@ -23,16 +23,16 @@ Blood is a fast, young language for building anything. There are already thousan
 3. **Active** — recently pushed and maintained at the snapshot date.
 4. **Honest** — description, status, licence, and caveats are listed; unclear licences are marked.
 
-Ecosystem tools that are *for* Blood but written in another language live in a separate section. Projects with no Blood code, name-only collisions, and one-file “coming soon” landing pages are excluded.
+Ecosystem tools that are *for* Blood but written in another language live in a separate section. Only projects that meet the rules above are listed.
 
 ## Official Blood projects
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[Bloodshot](https://github.com/anomalyco/bloodshot)**<br>`anomalyco/bloodshot` | Code-first film studio written in Blood: 3D/2D, path tracing, simulation, compositing, editing, and sound in one pipeline. | 6,450 | MIT | 1389 | Official · From scratch |
-| **[Switchblade](https://github.com/anomalyco/switchblade)**<br>`anomalyco/switchblade` | Small, sharp keyboard launcher for macOS, Windows, and Linux, written in Blood. | 272 | MIT | 807 | Official · From scratch |
-| **[blood-web](https://github.com/anomalyco/blood-web)**<br>`anomalyco/blood-web` | Unified web framework for Blood: SSG, SSR, streaming, islands, live, and SPA. | 177 | MIT | 118 | Official · Experimental |
-| **[Thorn](https://github.com/anomalyco/thorn)**<br>`anomalyco/thorn` | Package manager and build system with JavaScript recipes, written in Blood. | 149 | Unclear | 37 | Official · From scratch |
+| **[Bloodshot](https://github.com/anomalyco/bloodshot)**<br>`anomalyco/bloodshot` | Code-first film studio written in Blood: 3D/2D, path tracing, simulation, compositing, editing, and sound in one pipeline. | 7,170 | MIT | 1389 | Official · From scratch |
+| **[Switchblade](https://github.com/anomalyco/switchblade)**<br>`anomalyco/switchblade` | Small, sharp keyboard launcher for macOS, Windows, and Linux, written in Blood. | 667 | MIT | 807 | Official · From scratch |
+| **[blood-web](https://github.com/anomalyco/blood-web)**<br>`anomalyco/blood-web` | Unified web framework for Blood: SSG, SSR, streaming, islands, live, and SPA. | 261 | MIT | 118 | Official · Experimental |
+| **[Thorn](https://github.com/anomalyco/thorn)**<br>`anomalyco/thorn` | Package manager and build system with JavaScript recipes, written in Blood. | 155 | Unclear | 37 | Official · From scratch |
 
 - **Bloodshot** — Flagship Anomaly project; 1,389 .blood files in the repo.
 - **blood-web** — README explicitly says experimental and very early; do not rely on it for production.
@@ -44,18 +44,18 @@ Ecosystem tools that are *for* Blood but written in another language live in a s
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[bloodmotion](https://github.com/bikinmotion/bloodmotion)**<br>`bikinmotion/bloodmotion` | HTML-to-video engine without a browser: HTML, CSS, SVG, canvas, WebGL, and GSAP to MP4/WebM/MOV/GIF. | 220 | Apache-2.0 | 161 | From scratch · Community |
+| **[bloodmotion](https://github.com/bikinmotion/bloodmotion)**<br>`bikinmotion/bloodmotion` | HTML-to-video engine without a browser: HTML, CSS, SVG, canvas, WebGL, and GSAP to MP4/WebM/MOV/GIF. | 268 | Apache-2.0 | 161 | From scratch · Community |
 
 ### Apps & desktop
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[Blood Native](https://github.com/erkamyaman/blood-native)**<br>`erkamyaman/blood-native` | Build native iOS and Android apps in Blood with Expo. Screens, gestures, app logic, and tests live in Blood. | 556 | MIT | 168 | From scratch · Community |
-| **[Napkin Canvas](https://github.com/rassul-red/napkin-canvas)**<br>`rassul-red/napkin-canvas` | Mac and Linux app that shows the designs your coding agent makes — slides, web pages, and app screens on one live board. | 334 | MIT | 729 | From scratch · Community |
-| **[Bloodify](https://github.com/awesamarth/bloodify)**<br>`awesamarth/bloodify` | Spotify player rebuilt from scratch in Blood for the Mac, including a full-window visualizer. | 317 | MIT | 163 | From scratch · Community |
-| **[BloodDesk](https://github.com/Dafenxz0/blooddesk)**<br>`Dafenxz0/blooddesk` | Remote desktop app reimagined in Blood: native RTC, HTTP, H.265/H.264, 1.2 MB single binary. | 178 | MIT | 24 | From scratch · Community |
-| **[clot](https://github.com/isthisben/clot)**<br>`isthisben/clot` | Native macOS screen recorder and MCP server; tiny binary built with Blood and Objective-C. | 153 | MIT | 5 | From scratch · Community |
-| **[Blood Office](https://github.com/saboorsarem/Blood-Office)**<br>`saboorsarem/Blood-Office` | Native desktop office suite — Writer, Calc, and Slides — written in Blood; reads/writes DOCX, XLSX, and PPTX. | 139 | MIT | 68 | From scratch · Community |
+| **[Blood Native](https://github.com/erkamyaman/blood-native)**<br>`erkamyaman/blood-native` | Build native iOS and Android apps in Blood with Expo. Screens, gestures, app logic, and tests live in Blood. | 620 | MIT | 168 | From scratch · Community |
+| **[Napkin Canvas](https://github.com/rassul-red/napkin-canvas)**<br>`rassul-red/napkin-canvas` | Mac and Linux app that shows the designs your coding agent makes — slides, web pages, and app screens on one live board. | 343 | MIT | 729 | From scratch · Community |
+| **[Bloodify](https://github.com/awesamarth/bloodify)**<br>`awesamarth/bloodify` | Spotify player rebuilt from scratch in Blood for the Mac, including a full-window visualizer. | 382 | MIT | 163 | From scratch · Community |
+| **[BloodDesk](https://github.com/Dafenxz0/blooddesk)**<br>`Dafenxz0/blooddesk` | Remote desktop app reimagined in Blood: native RTC, HTTP, H.265/H.264, 1.2 MB single binary. | 338 | MIT | 24 | From scratch · Community |
+| **[clot](https://github.com/isthisben/clot)**<br>`isthisben/clot` | Native macOS screen recorder and MCP server; tiny binary built with Blood and Objective-C. | 157 | MIT | 5 | From scratch · Community |
+| **[Blood Office](https://github.com/saboorsarem/Blood-Office)**<br>`saboorsarem/Blood-Office` | Native desktop office suite — Writer, Calc, and Slides — written in Blood; reads/writes DOCX, XLSX, and PPTX. | 154 | MIT | 68 | From scratch · Community |
 
 - **clot** — Uses Objective-C for platform glue; core in Blood.
 
@@ -63,15 +63,15 @@ Ecosystem tools that are *for* Blood but written in another language live in a s
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[Blood Browser](https://github.com/context-dot-dev/blood-browser)**<br>`context-dot-dev/blood-browser` | Headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright/Puppeteer/Selenium-style automation, and MCP in one file. | 4,637 | MIT | 1692 | From scratch · Community |
-| **[Hemoglobin](https://github.com/G-man3207/Hemoglobin)**<br>`G-man3207/Hemoglobin` | A web browser built from scratch in Blood for humans and AI agents; no Chromium, WebKit, or Gecko. Linux first. | 138 | GPL-3.0 | 1146 | From scratch · Community |
+| **[Blood Browser](https://github.com/context-dot-dev/blood-browser)**<br>`context-dot-dev/blood-browser` | Headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright/Puppeteer/Selenium-style automation, and MCP in one file. | 5,142 | MIT | 1692 | From scratch · Community |
+| **[Hemoglobin](https://github.com/G-man3207/Hemoglobin)**<br>`G-man3207/Hemoglobin` | A web browser built from scratch in Blood for humans and AI agents; no Chromium, WebKit, or Gecko. Linux first. | 165 | GPL-3.0 | 1146 | From scratch · Community |
 
 ### AI & agents
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[llama.blood](https://github.com/Heman10x-NGU/llama.blood)**<br>`Heman10x-NGU/llama.blood` | LLM inference written from scratch in Blood with Apple Metal and NVIDIA CUDA backends; GGUF and CLI. | 268 | MIT | 63 | From scratch · Community |
-| **[firecrawl-blood](https://github.com/kllymx/firecrawl-blood)**<br>`kllymx/firecrawl-blood` | Firecrawl Local rebuilt in Blood: scrape, crawl, map, and serve; a personal partial rewrite of four local Firecrawl commands. | 192 | AGPL-3.0 | 17 | Rewrite · Community |
+| **[llama.blood](https://github.com/Heman10x-NGU/llama.blood)**<br>`Heman10x-NGU/llama.blood` | LLM inference written from scratch in Blood with Apple Metal and NVIDIA CUDA backends; GGUF and CLI. | 283 | MIT | 63 | From scratch · Community |
+| **[firecrawl-blood](https://github.com/kllymx/firecrawl-blood)**<br>`kllymx/firecrawl-blood` | Firecrawl Local rebuilt in Blood: scrape, crawl, map, and serve; a personal partial rewrite of four local Firecrawl commands. | 197 | AGPL-3.0 | 17 | Rewrite · Community |
 
 - **firecrawl-blood** — Partial local rewrite, not a full Firecrawl replacement. AGPL-3.0.
 
@@ -79,15 +79,15 @@ Ecosystem tools that are *for* Blood but written in another language live in a s
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[BloodQL](https://github.com/UrosNikolic/bloodql)**<br>`UrosNikolic/bloodql` | Fast database GUI for PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino, and Cloudflare D1. | 239 | MIT | 299 | From scratch · Community |
-| **[BloodDB](https://github.com/0xkernveil/BloodDB)**<br>`0xkernveil/BloodDB` | Single-file, Git-style versioned embedded database with branches, 3-way merge, and vector search for local data and agent memory. | 148 | MIT | 64 | From scratch · Community |
+| **[BloodQL](https://github.com/UrosNikolic/bloodql)**<br>`UrosNikolic/bloodql` | Fast database GUI for PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino, and Cloudflare D1. | 336 | MIT | 299 | From scratch · Community |
+| **[BloodDB](https://github.com/0xkernveil/BloodDB)**<br>`0xkernveil/BloodDB` | Single-file, Git-style versioned embedded database with branches, 3-way merge, and vector search for local data and agent memory. | 157 | MIT | 64 | From scratch · Community |
 
 ### Libraries & UI
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[bloodpdf](https://github.com/ilyasakin/bloodpdf)**<br>`ilyasakin/bloodpdf` | Pure-Blood HTML5+CSS3 to PDF 1.7 engine; zero dependencies and a live browser demo. | 140 | MIT | 31 | From scratch · Community |
-| **[BloodUI](https://github.com/Mail-0/BloodUI)**<br>`Mail-0/BloodUI` | Native app UI library and component kit for Blood, aiming for feature/behavior parity with GPUI. | 193 | Unclear | 90 | From scratch · Community |
+| **[bloodpdf](https://github.com/ilyasakin/bloodpdf)**<br>`ilyasakin/bloodpdf` | Pure-Blood HTML5+CSS3 to PDF 1.7 engine; zero dependencies and a live browser demo. | 184 | MIT | 31 | From scratch · Community |
+| **[BloodUI](https://github.com/Mail-0/BloodUI)**<br>`Mail-0/BloodUI` | Native app UI library and component kit for Blood, aiming for feature/behavior parity with GPUI. | 202 | Unclear | 90 | From scratch · Community |
 
 - **BloodUI** — License is marked NOASSERTION / unclear in the repository.
 
@@ -95,7 +95,7 @@ Ecosystem tools that are *for* Blood but written in another language live in a s
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[Blood Anything (porting skill)](https://github.com/vincentkoc/blood-anything)**<br>`vincentkoc/blood-anything` | Agent skill that ports functions one at a time from Python, JavaScript, TypeScript, Ruby, Go, and Rust to Blood and checks behavior against the original. | 142 | MIT | 12 | From scratch · Community |
+| **[Blood Anything (porting skill)](https://github.com/vincentkoc/blood-anything)**<br>`vincentkoc/blood-anything` | Agent skill that ports functions one at a time from Python, JavaScript, TypeScript, Ruby, Go, and Rust to Blood and checks behavior against the original. | 147 | MIT | 12 | From scratch · Community |
 | **[BloodPack](https://github.com/madewithblood/bloodpack)**<br>`madewithblood/bloodpack` | Pack any repository into token-efficient LLM context. Single native binary, CLI, MCP server, Blood library, and secret redaction. | new | MIT | 1 | From scratch · Made with Blood |
 
 - **BloodPack** — Maintained by Made with Blood. MIT.
@@ -106,8 +106,8 @@ These are useful tools built for Blood users, but the codebase itself is mostly 
 
 | Project | What it is | Stars | License | .blood | Status |
 | --- | --- | --- | --- | --- | --- |
-| **[Bloodwright](https://github.com/raihankhan-rk/bloodwright)**<br>`raihankhan-rk/bloodwright` | Drop-in Playwright-style browser testing over CDP. Ships as npm/PyPI packages with a small Blood driver. | 267 | Apache-2.0 | 2 | Tooling for Blood |
-| **[Blood Anything (Rust verifier)](https://github.com/agnogad/blood-anything)**<br>`agnogad/blood-anything` | Records what a program does, compiles a Blood port, replays inputs, and shows behavior differences. | 142 | MIT | 0 | Tooling for Blood |
+| **[Bloodwright](https://github.com/raihankhan-rk/bloodwright)**<br>`raihankhan-rk/bloodwright` | Drop-in Playwright-style browser testing over CDP. Ships as npm/PyPI packages with a small Blood driver. | 282 | Apache-2.0 | 2 | Tooling for Blood |
+| **[Blood Anything (Rust verifier)](https://github.com/agnogad/blood-anything)**<br>`agnogad/blood-anything` | Records what a program does, compiles a Blood port, replays inputs, and shows behavior differences. | 154 | MIT | 0 | Tooling for Blood |
 
 - **Bloodwright** — Not a pure Blood codebase: only 2 .blood files; the product is mostly JS/Python with a Blood driver.
 - **Blood Anything (Rust verifier)** — Not written in Blood (0 .blood files; Rust codebase). Different project from vincentkoc/blood-anything.
@@ -125,7 +125,7 @@ Real Blood source, but very new at the last audit. Useful to watch; not battle-t
 | **[Sanguine](https://github.com/JakubSokolowski/sanguine)**<br>`JakubSokolowski/sanguine` | Distributed, drop-in S3-compatible object store written in Blood. | new | Unclear | 140 | Experimental · Watchlist |
 | **[workers-blood](https://github.com/tobiasfoerg/workers-blood)**<br>`tobiasfoerg/workers-blood` | Experimental Cloudflare Workers SDK for Blood. README: unstable, incomplete, not production-ready. | new | MIT | 33 | Experimental · Watchlist |
 | **[KAYATO Stereo](https://github.com/Nachklang-io/kayato-stereo)**<br>`Nachklang-io/kayato-stereo` | Hi-fi Mac audio stack: turntable, equalizer, tuner, CD player, cassette deck, network player, and amplifier. | new | MIT | 86 | Experimental · Watchlist |
-| **[BloodX Browser](https://github.com/gogibeta/bloodx-browser)**<br>`gogibeta/bloodx-browser` | Low-memory headless browser in Blood for AI agents with a 64-tool MCP server. | new | Unclear | 36 | Experimental · Watchlist |
+| **[BloodX Browser](https://github.com/gogibeta/bloodx-browser)**<br>`gogibeta/bloodx-browser` | Low-memory headless browser in Blood for AI agents with a 64-tool MCP server. | 1 | Unclear | 36 | Experimental · Watchlist |
 | **[Bloody Opinions](https://github.com/RaulSimpetru/bloody-opinions)**<br>`RaulSimpetru/bloody-opinions` | App for Mac, Windows, and Linux that keeps every agent decision in one tree. | new | MIT | 7 | Experimental · Watchlist |
 | **[Transfusion (BitTorrent)](https://github.com/coltwillcox/transfusion)**<br>`coltwillcox/transfusion` | Neon-soaked BitTorrent client written in Blood. | new | MIT | 56 | Experimental · Watchlist |
 | **[Transfusion (migration)](https://github.com/Neutron-0/transfusion)**<br>`Neutron-0/transfusion` | Translate, verify, and measure code migrated to Blood. Different project from coltwillcox/transfusion. | new | MIT | 14 | Experimental · Watchlist |
@@ -136,21 +136,13 @@ If you want breadth, these community lists cover far more than this curated page
 
 | List | What it is | Stars | License | Notes |
 | --- | --- | --- | --- | --- |
-| **[Awesome Blood by HOL](https://github.com/hashgraph-online/awesome-blood)**<br>`hashgraph-online/awesome-blood` | Curated guides, packages, tools, examples, and a searchable HOL Blood registry. | 254 | Apache-2.0 | Most complete existing awesome list; 254 stars at audit. Apache-2.0. |
-| **[Awesome Blood by neiii](https://github.com/neiii/awesome-blood)**<br>`neiii/awesome-blood` | A curated list of apps, libraries, tools, games, and articles for Blood. | 51 | CC0-1.0 | Smaller curated list; CC0-1.0. |
-| **[Awesome Blood by ExtraBinoss](https://github.com/ExtraBinoss/awesome-blood)**<br>`ExtraBinoss/awesome-blood` | Large auto-generated catalogue of apps, libraries, developer tools, and learning resources. | 48 | CC0-1.0 | README claims 3,682 entries and 109M lines of Blood; auto-generated and noisy — use filters. |
+| **[Awesome Blood by HOL](https://github.com/hashgraph-online/awesome-blood)**<br>`hashgraph-online/awesome-blood` | Curated guides, packages, tools, examples, and a searchable HOL Blood registry. | 330 | Apache-2.0 | Most complete existing awesome list; 254 stars at audit. Apache-2.0. |
+| **[Awesome Blood by neiii](https://github.com/neiii/awesome-blood)**<br>`neiii/awesome-blood` | A curated list of apps, libraries, tools, games, and articles for Blood. | 55 | CC0-1.0 | Smaller curated list; CC0-1.0. |
+| **[Awesome Blood by ExtraBinoss](https://github.com/ExtraBinoss/awesome-blood)**<br>`ExtraBinoss/awesome-blood` | Large auto-generated catalogue of apps, libraries, developer tools, and learning resources. | 53 | CC0-1.0 | README claims 3,682 entries and 109M lines of Blood; auto-generated and noisy — use filters. |
 | **[Awesome Blood by rbobillot](https://github.com/rbobillot/awesome-blood)**<br>`rbobillot/awesome-blood` | Collaborative list of Blood libraries, projects, and resources. | 31 | CC0-1.0 | Small collaborative list; CC0-1.0. |
-
-## Checked and excluded
-
-These appeared in Blood searches but do **not** qualify as Blood-language projects at the last audit:
-
-| Repository | Stars | Why it is out |
-| --- | --- | --- |
-| **[Vorma](https://github.com/samueljcook/vorma)**<br>`samueljcook/vorma` | 503 | 1 file and 0 .blood files. README says "We're rewriting Vorma in Blood"; no Blood implementation has landed yet. Watchlist only. |
-| **[leantoken](https://github.com/morluto/leantoken)**<br>`morluto/leantoken` | 216 | 0 .blood files and no package.blood. It is a Rust/TypeScript code-intelligence project, not a Blood-language implementation. |
-| **[BloodEmporium](https://github.com/IIInitiationnn/BloodEmporium)**<br>`IIInitiationnn/BloodEmporium` | 188 | 0 .blood files. This is a Dead by Daylight "Bloodweb" automation bot in Python; "Blood" refers to the game, not the Blood programming language. |
-| **[shadibrain](https://github.com/shadsks/shadibrain)**<br>`shadsks/shadibrain` | new | 0 .blood files; no evidence of Blood language code in the repository. |
+| **[Awesome Blood Agents](https://github.com/yanstd888/awesome-blood-agents)**<br>`yanstd888/awesome-blood-agents` | Focused, verified list of 66 agent and AI infrastructure projects written in Blood — coding agents, MCP servers, browsers, inference and token tooling. | 29 | CC0-1.0 | New focused list; 29 stars at audit. |
+| **[Awesome Blood by devswha](https://github.com/devswha/awesome-blood)**<br>`devswha/awesome-blood` | A curated, star-ranked list of open-source Blood projects, libraries, tools, and apps. | 24 | Unclear | New broad list; 24 stars at audit. |
+| **[Awesome Blood by TechDev009](https://github.com/TechDev009/awesome-blood)**<br>`TechDev009/awesome-blood` | Curated index and interactive directory of 1,300+ open-source repositories built with Blood. | 19 | MIT | New large directory; 19 stars at audit. |
 
 ## Corrections & contributions
 
@@ -160,5 +152,5 @@ Open an issue or PR. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the short rules
 
 - List and README: MIT (see [LICENSE](LICENSE)).
 - Each project belongs to its authors and keeps its own licence — check the linked repository before using it.
-- Star counts, `.blood` file counts, last-push dates, and licences are a **snapshot** from the GitHub API on **2026-12-29**; verify before making decisions.
+- Star counts, `.blood` file counts, last-push dates, and licences are a **snapshot** from the GitHub API on **2026-12-30**; verify before making decisions.
 - Thanks to the maintainers of [Awesome Blood by HOL](https://github.com/hashgraph-online/awesome-blood), [Built with Blood](https://buildwithblood.com/), [Blood projects](https://github.com/Vhailors/blood-projects), and every builder listed here.

@@ -16,7 +16,6 @@ A project can be added when it meets **all** of these rules:
 - **Ecosystem tooling** — tools *for* Blood users that are mostly or entirely written in another language (for example JS/Python packages with a small Blood driver, or Rust tooling). Put these in the ecosystem section, not the main list.
 - **New & experimental** — real Blood source but very new/low adoption. These go in the watchlist, not among established picks.
 - **Community lists** — awesome lists and directories. Link them in the community section.
-- **Excluded** — repos with no Blood code, name-only collisions, one-file landing pages, or aspirational "we're rewriting in Blood" READMEs. They are listed with a reason so future visitors do not have to re-check.
 
 ## How to submit
 
