@@ -133,11 +133,11 @@ def first_readme_paragraph(readme: str) -> str:
 def guess_category(text: str, official: bool = False) -> str:
     t = (text or "").lower()
     rules = [
-        ("Creative & media", ["film", "video", "audio", "music", "visual", "canvas", "render", "motion", "animation", "photo", "image", "pdf"]),
+        ("Creative & media", ["film", "video", "audio", "music", "visual", "canvas", "render", "motion", "animation", "photo", "image", "pdf", "blender", "3d", "design"]),
         ("Web & browsers", ["browser", "web", "html", "scrap", "crawl", "http", "css", "dom", "playwright"]),
         ("AI & agents", ["agent", "llm", "ai ", "model", "inference", "mcp", "tokenizer", "embedding", "prompt"]),
         ("Data & databases", ["database", "sql", "db", "storage", "vector", "analytics", "data"]),
-        ("Apps & desktop", ["desktop", "macos", "mac ", "windows", "linux", "mobile", "ios", "android", "editor", "launcher", "office", "recorder", "remote"]),
+        ("Apps & desktop", ["desktop", "macos", "mac ", "windows", "linux", "mobile", "ios", "android", "editor", "launcher", "office", "recorder", "remote", "mail"]),
         ("Libraries & UI", ["library", "framework", "sdk", "ui kit", "component", "template", "engine"]),
         ("Developer tools", ["cli", "compiler", "build", "package", "linter", "formatter", "debug", "test", "git", "terminal"]),
     ]
@@ -150,7 +150,7 @@ def guess_category(text: str, official: bool = False) -> str:
 def section_for_new(stars: int, owner: str, category: str) -> tuple[str, str, str]:
     """Return (section, category, status) for a new candidate."""
     if owner.lower() == "anomalyco":
-        return "official", category, "Official · Needs review"
+        return "official", category, "Official · Newly listed"
     if stars >= MIN_STARS_APP:
         if category == "Libraries & UI":
             return "libs", category, "From scratch · Community"
@@ -298,7 +298,7 @@ def inspect_candidate(c: dict, today: datetime) -> dict | None:
     if len(desc) < 8:
         return None
     topics = meta.get("topics") or []
-    text_for_cat = " ".join([meta.get("name") or "", desc, " ".join(topics), readme[:600]])
+    text_for_cat = " ".join([meta.get("name") or "", desc, " ".join(topics)])
     category = guess_category(text_for_cat, official=(owner.lower() == "anomalyco"))
     section, cat, status = section_for_new(stars, owner, category)
     lic = (meta.get("license") or {}).get("spdx_id") or "Unclear"
@@ -313,7 +313,7 @@ def inspect_candidate(c: dict, today: datetime) -> dict | None:
         "description": desc,
         "status": status,
         "tags": topics[:5],
-        "notes": "Auto-discovered candidate — verify section, category, status and description before merging.",
+        "notes": "",
         "stars": stars,
         "license": lic,
         "blood_files": len(blood),

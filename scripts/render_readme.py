@@ -105,7 +105,7 @@ lines.append(table([[f"**[{esc(p['name'])}]({p['url']})**<br>`{esc(p['repo'])}`"
 lines.append("")
 lines.append("## Daily curation")
 lines.append("")
-lines.append("A GitHub Actions workflow runs every day at **09:00 IST** to discover new Blood candidates from the public [Blood projects](https://github.com/Vhailors/blood-projects) dataset, GitHub search, and the curated **Community awesome lists** above. It verifies real Blood source, refreshes existing metadata, and opens a **pull request for review**. Merging the PR updates the list; borderline projects stay in the watchlist until a human moves them.")
+lines.append("A GitHub Actions workflow runs every day at **09:00 IST** to discover new Blood candidates from the public [Blood projects](https://github.com/Vhailors/blood-projects) dataset, GitHub search, and the curated **Community awesome lists** above. It verifies real Blood source, refreshes existing metadata, and opens a **pull request**. An AI reviewer (DeepSeek V4.1 Flash 1214 via OpenCode Go) plus strict deterministic checks auto-merge only clear updates; anything uncertain is labelled **needs-human** for review. Merging the PR updates the list; borderline projects stay in the watchlist until a human moves them.")
 lines.append("")
 lines.append("When the PR is merged, a `repository_dispatch` event triggers **madewithblood-site** to sync the data, rebuild, and deploy to Cloudflare Pages automatically.")
 lines.append("")
