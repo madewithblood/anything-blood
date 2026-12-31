@@ -146,7 +146,7 @@ If you want breadth, these community lists cover far more than this curated page
 
 ## Daily curation
 
-A GitHub Actions workflow runs every day at **09:00 IST** to discover new Blood candidates, verify that they contain real Blood source, refresh existing metadata, and open a **pull request for review**. Merging the PR updates the list; borderline projects stay in the watchlist until a human moves them.
+A GitHub Actions workflow runs every day at **09:00 IST** to discover new Blood candidates from the public [Blood projects](https://github.com/Vhailors/blood-projects) dataset, GitHub search, and the curated **Community awesome lists** above. It verifies real Blood source, refreshes existing metadata, and opens a **pull request for review**. Merging the PR updates the list; borderline projects stay in the watchlist until a human moves them.
 
 Manual run: **Actions → Daily curation (PR review) → Run workflow** (optionally with dry-run enabled).
 

@@ -160,8 +160,22 @@ def section_for_new(stars: int, owner: str, category: str) -> tuple[str, str, st
     return "watchlist", "New & experimental", "Experimental · Watchlist"
 
 
-def discover_candidates(existing: set[str]) -> list[dict]:
+def add_candidate(candidates: dict[str, dict], repo: str, source: str, stars_hint: int = 0, hint: str = "") -> None:
+    low = repo.lower()
+    rec = candidates.setdefault(low, {"repo": repo, "sources": [], "stars_hint": 0, "hint": ""})
+    if source not in rec["sources"]:
+        rec["sources"].append(source)
+    if stars_hint > rec.get("stars_hint", 0):
+        rec["stars_hint"] = stars_hint
+    if hint and not rec.get("hint"):
+        rec["hint"] = hint
+
+
+def discover_candidates(existing: set[str], community_repos: list[str]) -> list[dict]:
     candidates: dict[str, dict] = {}
+
+    def add(repo: str, source: str, stars_hint: int = 0, hint: str = "") -> None:
+        add_candidate(candidates, repo, source, stars_hint, hint)
 
     # Source 1: public Vhailors/blood-projects daily dataset.
     try:
@@ -178,12 +192,7 @@ def discover_candidates(existing: set[str]) -> list[dict]:
             # Keep the dataset from flooding the inspection queue.
             if stars < MIN_STARS_WATCHLIST and not repo.lower().startswith("anomalyco/"):
                 continue
-            candidates.setdefault(repo.lower(), {
-                "repo": repo,
-                "source": "blood-projects",
-                "stars_hint": stars,
-                "hint": p.get("words") or "",
-            })
+            add(repo, "blood-projects", stars, p.get("words") or "")
     except Exception as exc:
         print(f"warning: could not read blood-projects dataset: {exc}", file=sys.stderr)
 
@@ -205,19 +214,45 @@ def discover_candidates(existing: set[str]) -> list[dict]:
                 repo = r.get("full_name") or ""
                 if not repo or repo.lower() in existing:
                     continue
-                candidates.setdefault(repo.lower(), {
-                    "repo": repo,
-                    "source": "github-search",
-                    "stars_hint": int(r.get("stargazers_count") or 0),
-                    "hint": r.get("description") or "",
-                })
+                add(repo, "github-search", int(r.get("stargazers_count") or 0), r.get("description") or "")
         except Exception as exc:
             print(f"warning: GitHub search failed ({query}): {exc}", file=sys.stderr)
 
-    out = list(candidates.values())
-    out.sort(key=lambda c: (0 if c["repo"].lower().startswith("anomalyco/") else 1, -c.get("stars_hint", 0), c["repo"].lower()))
-    return out
+    # Source 3: our curated Community awesome lists.
+    # Read dynamically from the "community" entries in data/projects.json.
+    gh_link = re.compile(r"https?://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)")
+    awesome_lowers = {r.lower() for r in community_repos}
+    for awesome_repo in community_repos:
+        try:
+            readme = api_get("/repos/" + awesome_repo + "/readme", raw=True)
+        except Exception as exc:
+            print(f"warning: could not read awesome list {awesome_repo}: {exc}", file=sys.stderr)
+            continue
+        links = set()
+        for m in gh_link.finditer(readme):
+            repo = m.group(1).rstrip(".,);]")
+            if repo.endswith(".git"):
+                repo = repo[:-4]
+            if repo.count("/") != 1:
+                continue
+            links.add(repo)
+        for repo in sorted(links):
+            if repo.lower() in existing or repo.lower() in awesome_lowers:
+                continue
+            add(repo, "awesome:" + awesome_repo)
+        print(f"awesome-list source: {awesome_repo} — {len(links)} GitHub links scanned", file=sys.stderr)
 
+    def awesome_count(c: dict) -> int:
+        return sum(1 for x in c.get("sources", []) if x.startswith("awesome:"))
+
+    out = list(candidates.values())
+    out.sort(key=lambda c: (
+        0 if c["repo"].lower().startswith("anomalyco/") else 1,
+        -(awesome_count(c) * 100 + len(c.get("sources", [])) * 10 + min(c.get("stars_hint", 0), 500)),
+        -c.get("stars_hint", 0),
+        c["repo"].lower(),
+    ))
+    return out
 
 def inspect_candidate(c: dict, today: datetime) -> dict | None:
     repo = c["repo"]
@@ -297,6 +332,7 @@ def main() -> int:
     today = today_ist()
     data = json.loads(DATA_PATH.read_text())
     existing = {p["repo"].lower() for p in data.get("projects", [])}
+    community_repos = [p["repo"] for p in data.get("projects", []) if p.get("section") == "community"]
 
     # Refresh metadata for existing entries (stars + last push only).
     refreshed = 0
@@ -315,7 +351,7 @@ def main() -> int:
         except Exception as exc:
             print(f"warning: metadata refresh failed for {p['repo']}: {exc}", file=sys.stderr)
 
-    candidates = discover_candidates(existing)
+    candidates = discover_candidates(existing, community_repos)
     new_entries: list[dict] = []
     inspected = 0
     for c in candidates:
@@ -324,13 +360,15 @@ def main() -> int:
         inspected += 1
         entry = inspect_candidate(c, today)
         if entry:
+            entry["_sources"] = c.get("sources", [])
             new_entries.append(entry)
             existing.add(entry["repo"].lower())
 
     changed = refreshed > 0 or bool(new_entries)
     if changed:
         for entry in new_entries:
-            data.setdefault("projects", []).append(entry)
+            clean_entry = {k: v for k, v in entry.items() if k != "_sources"}
+            data.setdefault("projects", []).append(clean_entry)
         data["updated"] = today.strftime("%Y-%m-%d")
         if not args.dry_run:
             DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
@@ -350,9 +388,11 @@ def main() -> int:
         lines.append("### New candidates for review")
         lines.append("")
         for e in new_entries:
+            srcs = e.get("_sources", [])
+            src_note = (" · via " + ", ".join(srcs)) if srcs else ""
             lines.append(
                 f"- **[{e['name']}]({e['url']})** (`{e['repo']}`) — {e['stars']}★ · "
-                f"{e['section']} / {e['category']} · {e['blood_files']} `.blood` file(s) · {e['license']}"
+                f"{e['section']} / {e['category']} · {e['blood_files']} `.blood` file(s) · {e['license']}{src_note}"
             )
             lines.append(f"  - {e['description']}")
         lines.append("")
