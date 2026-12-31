@@ -1,0 +1,30 @@
+name: Notify site sync
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/projects.json"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Trigger madewithblood-site deploy
+        env:
+          TOKEN: ${{ secrets.CURATION_PAT }}
+        run: |
+          set -eu
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/madewithblood/madewithblood-site/dispatches \
+            -d '{"event_type":"anything-blood-updated"}'
+          echo "Triggered madewithblood-site deploy."
