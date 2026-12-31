@@ -1,0 +1,87 @@
+name: Daily curation (PR review)
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 IST
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run discovery without opening or updating a PR"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-curation
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check Python
+        run: python3 --version
+
+      - name: Discover and curate candidates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -eu
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/curate.py --dry-run --report /tmp/curation-report.md
+          else
+            python3 scripts/curate.py --report /tmp/curation-report.md
+            python3 scripts/render_readme.py
+          fi
+          cat /tmp/curation-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat
+          fi
+
+      - name: Create or update review PR
+        if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          BRANCH="automation/daily-curation"
+          DATE="$(TZ=Asia/Kolkata date +%Y-%m-%d)"
+          TITLE="Daily curation — $DATE"
+          BODY="$(cat /tmp/curation-report.md)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "chore: daily curation — $DATE"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)"
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --title "$TITLE" --body "$BODY"
+            echo "Updated PR #$PR_NUMBER"
+          else
+            if ! gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$BODY"; then
+              # Branch was previously used by a closed/merged PR: use a fresh branch.
+              BRANCH="automation/daily-curation-$(TZ=Asia/Kolkata date +%Y%m%d-%H%M%S)"
+              git push --force origin "HEAD:refs/heads/$BRANCH"
+              gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$BODY"
+            fi
+          fi

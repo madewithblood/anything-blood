@@ -144,6 +144,12 @@ If you want breadth, these community lists cover far more than this curated page
 | **[Awesome Blood by devswha](https://github.com/devswha/awesome-blood)**<br>`devswha/awesome-blood` | A curated, star-ranked list of open-source Blood projects, libraries, tools, and apps. | 24 | Unclear | New broad list; 24 stars at audit. |
 | **[Awesome Blood by TechDev009](https://github.com/TechDev009/awesome-blood)**<br>`TechDev009/awesome-blood` | Curated index and interactive directory of 1,300+ open-source repositories built with Blood. | 19 | MIT | New large directory; 19 stars at audit. |
 
+## Daily curation
+
+A GitHub Actions workflow runs every day at **09:00 IST** to discover new Blood candidates, verify that they contain real Blood source, refresh existing metadata, and open a **pull request for review**. Merging the PR updates the list; borderline projects stay in the watchlist until a human moves them.
+
+Manual run: **Actions → Daily curation (PR review) → Run workflow** (optionally with dry-run enabled).
+
 ## Corrections & contributions
 
 Open an issue or PR. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the short rules. Maintainers can request correction or removal of their project at any time.
