@@ -28,14 +28,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.CURATION_PAT }}
 
       - name: Check Python
         run: python3 --version
 
       - name: Discover and curate candidates
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.CURATION_PAT }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: |
           set -eu
@@ -60,7 +60,7 @@ jobs:
       - name: Create or update review PR
         if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.CURATION_PAT }}
         run: |
           set -eu
           BRANCH="automation/daily-curation"
