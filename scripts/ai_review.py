@@ -63,14 +63,23 @@ def gh(method: str, path: str, data: dict | None = None, raw: bool = False):
         headers["Accept"] = "application/vnd.github.raw"
     url = API + path
     payload = json.dumps(data).encode() if data is not None else None
-    req = urllib.request.Request(url, data=payload, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=45) as res:
-            body = res.read().decode("utf-8", "ignore")
-            return body if raw else (json.loads(body) if body else {})
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", "ignore")[:500]
-        raise RuntimeError(f"GitHub API {method} {path} failed ({exc.code}): {detail}") from exc
+    last_err: Exception | None = None
+    for attempt in range(3):
+        req = urllib.request.Request(url, data=payload, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=45) as res:
+                body = res.read().decode("utf-8", "ignore")
+                return body if raw else (json.loads(body) if body else {})
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "ignore")[:500]
+            last_err = RuntimeError(f"GitHub API {method} {path} failed ({exc.code}): {detail}")
+            if exc.code < 500 or attempt == 2:
+                raise last_err from exc
+        except Exception as exc:
+            last_err = exc
+            if attempt == 2:
+                raise
+    raise RuntimeError(f"GitHub API {method} {path} failed: {last_err}")
 
 
 def get_file_at_ref(repo: str, path: str, ref: str) -> str:
@@ -283,7 +292,9 @@ def call_ai(new_entries: list[dict], evidence_by_repo: dict) -> tuple[dict | Non
                 {"role": "user", "content": prompt},
             ],
             "temperature": 0,
-            "max_tokens": 1400,
+            # Reasoning tokens count toward max_tokens on this model; 6000
+            # leaves room for reasoning plus the final JSON verdict.
+            "max_tokens": 6000,
         }
         headers = {
             "Authorization": f"Bearer {AI_KEY}",
@@ -293,9 +304,12 @@ def call_ai(new_entries: list[dict], evidence_by_repo: dict) -> tuple[dict | Non
         }
         try:
             req = urllib.request.Request(AI_URL, data=json.dumps(body).encode(), headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=120) as res:
+            with urllib.request.urlopen(req, timeout=240) as res:
                 payload = json.loads(res.read().decode("utf-8", "ignore"))
-            content = payload["choices"][0]["message"]["content"]
+            choice = payload["choices"][0]
+            if choice.get("finish_reason") == "length":
+                raise ValueError("AI response was truncated at max_tokens")
+            content = choice["message"].get("content")
             if isinstance(content, list):
                 content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
             text = str(content).strip()
