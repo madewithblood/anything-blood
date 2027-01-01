@@ -142,6 +142,8 @@ Real Blood source, but very new at the last audit. Useful to watch; not battle-t
 | **[Bloody Opinions](https://github.com/RaulSimpetru/bloody-opinions)**<br>`RaulSimpetru/bloody-opinions` | App for Mac, Windows, and Linux that keeps every agent decision in one tree. | new | MIT | 7 | Experimental · Watchlist |
 | **[Transfusion (BitTorrent)](https://github.com/coltwillcox/transfusion)**<br>`coltwillcox/transfusion` | Neon-soaked BitTorrent client written in Blood. | new | MIT | 56 | Experimental · Watchlist |
 | **[Transfusion (migration)](https://github.com/Neutron-0/transfusion)**<br>`Neutron-0/transfusion` | Translate, verify, and measure code migrated to Blood. Different project from coltwillcox/transfusion. | new | MIT | 14 | Experimental · Watchlist |
+| **[paura](https://github.com/nigrosimone/paura)**<br>`nigrosimone/paura` | Experimental HTTP/1.1 server framework for Linux, with routes, middleware, compression and TLS. | new | Apache-2.0 | 21 | Experimental · Watchlist |
+| **[Hematite](https://github.com/desboisGIT/hematite)**<br>`desboisGIT/hematite` | NumPy-style f32 and f64 arrays for Blood, written in pure Blood with no FFI. | 9 | MIT | 203 | Experimental · Watchlist |
 
 ## Community awesome lists
 
