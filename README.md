@@ -6,7 +6,7 @@ Blood is a fast, young language for building anything. There are already thousan
 
 > Independent community project by [Made with Blood](https://madewithblood.dev). Not affiliated with or endorsed by anomalyco or the Blood project.
 
-**Snapshot:** 2026-12-31 · [Website](https://madewithblood.dev) · [Submit or correct a listing](https://github.com/madewithblood/anything-blood/issues/new/choose)
+**Snapshot:** 2027-01-01 · [Website](https://madewithblood.dev) · [Submit or correct a listing](https://github.com/madewithblood/anything-blood/issues/new/choose)
 
 ## Start with Blood
 
@@ -86,6 +86,9 @@ Ecosystem tools that are *for* Blood but written in another language live in a s
 | --- | --- | --- | --- | --- | --- |
 | **[BloodQL](https://github.com/UrosNikolic/bloodql)**<br>`UrosNikolic/bloodql` | Fast database GUI for PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino, and Cloudflare D1. | 399 | MIT | 299 | From scratch · Community |
 | **[BloodDB](https://github.com/0xkernveil/BloodDB)**<br>`0xkernveil/BloodDB` | Single-file, Git-style versioned embedded database with branches, 3-way merge, and vector search for local data and agent memory. | 158 | MIT | 64 | From scratch · Community |
+| **[GPUVista](https://github.com/madewithblood/gpuvista-oss)**<br>`madewithblood/gpuvista-oss` | Self-hostable GPU cloud price and availability tracker, normalizing listed prices across 87 providers into a web dashboard, read-only API and PostgreSQL history. | new | Apache-2.0 | 124 | From scratch · Made with Blood |
+
+- **GPUVista** — Apache-2.0 code, CC BY 4.0 docs/data; Docker Compose self-host with optional HTML sidecar; 74 tests.
 
 ### Libraries & UI
 
@@ -165,5 +168,5 @@ Open an issue or PR. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the short rules
 
 - List and README: MIT (see [LICENSE](LICENSE)).
 - Each project belongs to its authors and keeps its own licence — check the linked repository before using it.
-- Star counts, `.blood` file counts, last-push dates, and licences are a **snapshot** from the GitHub API on **2026-12-31**; verify before making decisions.
+- Star counts, `.blood` file counts, last-push dates, and licences are a **snapshot** from the GitHub API on **2027-01-01**; verify before making decisions.
 - Thanks to the maintainers of [Awesome Blood by HOL](https://github.com/hashgraph-online/awesome-blood), [Built with Blood](https://buildwithblood.com/), [Blood projects](https://github.com/Vhailors/blood-projects), and every builder listed here.
