@@ -2,7 +2,7 @@
 """Deterministic + AI review for Anything Blood daily curation PRs.
 
 - Runs strict deterministic checks on the PR diff and changed data.
-- Asks OpenCode Go DeepSeek V4.1 Flash 1214 to review new candidates.
+- Asks an AI reviewer to review new candidates.
 - Posts a review comment and auto-merges only when every deterministic check
   passes and the AI approves every candidate. Anything uncertain stays open
   for a human reviewer.
@@ -30,7 +30,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("CURATION_PAT") or ""
 AI_KEY = os.environ.get("OPENCODE_GO_API_KEY", "")
 AI_URL = "https://opencode.ai/zen/go/v1/chat/completions"
 AI_MODEL = os.environ.get("AI_REVIEW_MODEL", "deepseek-v4.1-flash")
-AI_LABEL = "AI review — DeepSeek V4.1 Flash 1214 (OpenCode Go)"
+AI_LABEL = "AI review"
 MAX_NEW = int(os.environ.get("AI_REVIEW_MAX_NEW", "5"))
 ALLOWED_FILES = {"data/projects.json", "README.md"}
 ALLOWED_SECTIONS = {"official", "apps", "libs", "tools", "ecosystem", "watchlist", "community"}
@@ -496,7 +496,6 @@ def main() -> int:
     lines.append(f"- New candidates: **{len(new_entries)}**")
     lines.append(f"- Existing metadata refreshes: **{refreshed}**")
     lines.append(f"- Deterministic checks: **{'PASS' if not det_errors else 'FAIL'}**")
-    lines.append("- AI model: **DeepSeek V4.1 Flash 1214 (OpenCode Go)**")
     if det_errors:
         lines.append("")
         lines.append("### Deterministic failures")
